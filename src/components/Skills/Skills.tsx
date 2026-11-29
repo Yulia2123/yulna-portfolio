@@ -3,12 +3,15 @@
 import { useState } from "react";
 import css from "./Skills.module.css";
 
+import { useLanguage } from "@/context/LanguageContext";
+import en from "@/locales/en.json";
+import ua from "@/locales/ua.json";
+
 const skillGroups = [
   {
     number: "01",
     title: "Frontend",
-    description:
-      "Building responsive, interactive and user-friendly interfaces.",
+    descriptionKey: "frontend",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect
@@ -30,19 +33,12 @@ const skillGroups = [
       </svg>
     ),
     skills: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js"],
-    details: [
-      "Responsive and adaptive layouts",
-      "Flexbox and CSS styling",
-      "Reusable components and React state",
-      "Forms and event handling",
-      "Routing and API integration",
-      "Performance optimization",
-    ],
+    detailsKey: "frontend",
   },
   {
     number: "02",
     title: "Backend",
-    description: "Developing server-side functionality and working with data.",
+    descriptionKey: "backend",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <ellipse
@@ -66,19 +62,12 @@ const skillGroups = [
       </svg>
     ),
     skills: ["Node.js", "Express", "REST API", "MongoDB"],
-    details: [
-      "Building REST API endpoints",
-      "Working with databases",
-      "Data validation and filtering",
-      "Sorting and pagination",
-      "User authentication",
-      "Email and image handling",
-    ],
+    detailsKey: "backend",
   },
   {
     number: "03",
     title: "Tools & Concepts",
-    description: "Tools and techniques for efficient development and teamwork.",
+    descriptionKey: "tools",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
@@ -96,19 +85,15 @@ const skillGroups = [
       </svg>
     ),
     skills: ["Git", "GitHub", "Vite", "TanStack Query", "Formik", "Zustand"],
-    details: [
-      "Version control and team collaboration",
-      "Managing server state with TanStack Query",
-      "Client-side state management",
-      "Form handling and validation",
-      "Asynchronous JavaScript and Promises",
-      "HTTP requests and browser storage",
-    ],
+    detailsKey: "tools",
   },
 ];
 
 export default function Skills() {
   const [flippedCards, setFlippedCards] = useState<string[]>([]);
+  const { language } = useLanguage();
+
+  const t = language === "ua" ? ua.skills : en.skills;
 
   const toggleCard = (number: string) => {
     setFlippedCards((prev) =>
@@ -123,12 +108,11 @@ export default function Skills() {
       <div className={`${css.container} container`}>
         <div className={css.skillsIntro}>
           <h2>
-            Technologies
-            <span>I work with.</span>
+            {t.title}
+            <span>{t.titleAccent}</span>
           </h2>
-          <p>
-            The tools I use to turn ideas into functional digital experiences.
-          </p>
+
+          <p>{t.description}</p>
         </div>
 
         <div className={css.skillsGroups}>
@@ -143,7 +127,7 @@ export default function Skills() {
                 onClick={() => toggleCard(group.number)}
                 aria-pressed={isFlipped}
                 aria-label={`${group.title}: ${
-                  isFlipped ? "show technologies" : "show details"
+                  isFlipped ? t.showTechnologies : t.showDetails
                 }`}
               >
                 <span className={css.cardInner}>
@@ -155,8 +139,13 @@ export default function Skills() {
 
                     <span className={css.cardContent}>
                       <span className={css.cardTitle}>{group.title}</span>
+
                       <span className={css.cardDescription}>
-                        {group.description}
+                        {
+                          t.groups[
+                            group.descriptionKey as keyof typeof t.groups
+                          ]
+                        }
                       </span>
                     </span>
 
@@ -170,25 +159,28 @@ export default function Skills() {
                       ))}
                     </span>
 
-                    <span className={css.cardHint}>Click here ↗</span>
+                    <span className={css.cardHint}>{t.clickHint} ↗</span>
                   </span>
 
                   <span className={css.cardBack}>
                     <span className={css.cardNumber}>
                       {group.number} / DETAILS
                     </span>
-                    <span className={css.backTitle}>What I can do</span>
+
+                    <span className={css.backTitle}>{t.backTitle}</span>
 
                     <span className={css.backList}>
-                      {group.details.map((detail) => (
-                        <span className={css.backItem} key={detail}>
+                      {t.details[
+                        group.detailsKey as keyof typeof t.details
+                      ].map((detail, index) => (
+                        <span className={css.backItem} key={index}>
                           <span className={css.backDot}>✦</span>
                           {detail}
                         </span>
                       ))}
                     </span>
 
-                    <span className={css.cardHint}>Click to go back ↩</span>
+                    <span className={css.cardHint}>{t.backHint} ↩</span>
                   </span>
                 </span>
               </button>

@@ -154,7 +154,7 @@
 }
 
 .languageIndicatorUa {
-  transform: translateX(40px);
+  transform: translateX(42px);
 }
 
 .themeToggle {
@@ -359,8 +359,13 @@
     height: 30px;
   }
 
+  .languageIndicator {
+    top: 4px;
+    left: 4px;
+  }
+
   .languageIndicatorUa {
-    transform: translateX(30px);
+    transform: translateX(38px);
   }
 }
 

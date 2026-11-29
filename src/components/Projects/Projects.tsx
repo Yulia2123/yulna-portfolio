@@ -3,14 +3,14 @@
 import css from "./Projects.module.css";
 import { useState } from "react";
 
+import { useLanguage } from "@/context/LanguageContext";
+
+import en from "@/locales/en.json";
+import ua from "@/locales/ua.json";
+
 const projects = [
   {
-    title: "Nature's Wonders",
-    type: "Travel & Community Platform",
-    contribution:
-      "Team Lead and Fullstack Developer. Coordinated the frontend team's work, distributed tasks, developed website layouts and implemented user authentication and registration.",
-    description:
-      "A travel and community platform where users can share travel stories, explore destinations, discover other travellers and save interesting articles. Developed the website's main pages and visual layouts, implemented registration, login and logout functionality, and connected the frontend to the backend API.",
+    key: "natureWonders",
     image: "/images/projects/tandem.png",
     technologies: [
       "Next.js",
@@ -25,12 +25,7 @@ const projects = [
     link: "https://tandem-front-git-dev-hw-2.vercel.app/",
   },
   {
-    title: "NMT.in.ua",
-    type: "Educational Platform",
-    contribution:
-      "Frontend Developer. Developed an interactive NMT exam simulator and continue maintaining the platform, fixing bugs and improving its functionality.",
-    description:
-      "An educational platform that helps students prepare for the Ukrainian National Multi-Subject Test (NMT) through practice materials and an interactive exam simulator.",
+    key: "nmt",
     image: "/images/projects/nmt.png",
     technologies: [
       "Next.js",
@@ -43,9 +38,7 @@ const projects = [
     link: "https://nmt.in.ua/",
   },
   {
-    title: "Paw Hut",
-    description:
-      "Developed the Paw Hut animal shelter website as part of a team project. Independently implemented the About Us section with a responsive Swiper slider, navigation, and pagination. As Team Lead, coordinated the frontend team's workflow, distributed tasks, supported teammates, and helped the team overcome challenges and meet the project deadline.",
+    key: "pawHut",
     image: "/images/projects/pawhut.png",
     technologies: [
       "JavaScript",
@@ -62,6 +55,14 @@ const projects = [
 
 export default function Projects() {
   const [activeProject, setActiveProject] = useState<number | null>(null);
+  const { language } = useLanguage();
+
+  const t = language === "ua" ? ua.projects : en.projects;
+
+  const translatedProjects = projects.map((project) => ({
+    ...project,
+    ...t.items[project.key as keyof typeof t.items],
+  }));
 
   return (
     <section
@@ -81,24 +82,20 @@ export default function Projects() {
       <div className={`${css.container} container`}>
         <div className={css.projectsLayout}>
           <div className={css.projectsGallery}>
-            {projects.map((project, index) => {
+            {translatedProjects.map((project, index) => {
               const isActive = activeProject === index;
 
               return (
                 <article
-                  key={project.title}
-                  className={`${css.projectCard} ${
-                    activeProject === index ? css.active : ""
-                  }`}
+                  key={project.key}
+                  className={`${css.projectCard} ${isActive ? css.active : ""}`}
                 >
                   <button
                     type="button"
                     className={css.cardTrigger}
-                    onClick={() =>
-                      setActiveProject(activeProject === index ? null : index)
-                    }
-                    aria-expanded={activeProject === index}
-                    aria-label={`Show details for ${project.title}`}
+                    onClick={() => setActiveProject(isActive ? null : index)}
+                    aria-expanded={isActive}
+                    aria-label={`${t.showDetails} ${project.title}`}
                   >
                     <div className={css.projectImage}>
                       <img src={project.image} alt={project.title} />
@@ -108,10 +105,12 @@ export default function Projects() {
                     <span className={css.cardHeading}>{project.title}</span>
                   </button>
 
-                  {activeProject === index && (
+                  {isActive && (
                     <div className={css.cardDetails}>
                       <h3 className={css.cardDetailsTitle}>{project.title}</h3>
+
                       <p>{project.description}</p>
+
                       <p>{project.contribution}</p>
 
                       <div className={css.projectTechnologies}>
@@ -126,7 +125,7 @@ export default function Projects() {
                         rel="noopener noreferrer"
                         className={css.githubLink}
                       >
-                        Visit live website ↗
+                        {t.visitWebsite} ↗
                       </a>
                     </div>
                   )}
@@ -138,14 +137,11 @@ export default function Projects() {
           <div className={css.projectsVisual}>
             <div className={css.projectsIntro}>
               <h2>
-                Featured projects.
-                <span>Real experience..</span>
+                {t.title}
+                <span>{t.titleAccent}</span>
               </h2>
 
-              <p>
-                These are some of the projects I've worked on. Each one helped
-                me grow as a developer
-              </p>
+              <p>{t.description}</p>
 
               <a
                 href="https://github.com/Yulia2123"
@@ -153,7 +149,7 @@ export default function Projects() {
                 rel="noopener noreferrer"
                 className={css.githubLink}
               >
-                Explore GitHub ↗
+                {t.exploreGitHub} ↗
               </a>
             </div>
 

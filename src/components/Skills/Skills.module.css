@@ -47,7 +47,7 @@
   display: block;
   width: 100%;
   min-width: 0;
-  min-height: 300px;
+  min-height: 360px;
   padding: 0;
   border: none;
   background: transparent;
@@ -69,7 +69,7 @@
   position: relative;
   display: block;
   width: 100%;
-  height: 300px;
+  height: 360px;
   transform-style: preserve-3d;
   transition: transform 0.7s ease;
 }
@@ -112,6 +112,7 @@
 
 .cardDescription {
   display: block;
+  margin-top: 32px;
   color: rgb(255 255 255 / 70%);
   font-size: 13px;
   line-height: 1.6;
@@ -285,12 +286,11 @@
   }
 
   .skillCard {
-    min-height: 320px;
-    padding: 0;
+    min-height: 390px;
   }
 
   .cardInner {
-    height: 320px;
+    height: 390px;
   }
 
   .cardFront,
@@ -312,14 +312,16 @@
 
   .backTitle {
     margin: 12px 0 14px;
+    font-size: 19px;
   }
 
   .backList {
-    gap: 10px;
+    gap: 11px;
   }
 
   .backItem {
     font-size: 12px;
+    line-height: 1.4;
   }
 
   .container {
@@ -335,14 +337,13 @@
     bottom: 18px;
   }
 }
-
 @media (max-width: 375px) {
   .skillCard {
-    min-height: 330px;
+    min-height: 410px;
   }
 
   .cardInner {
-    height: 330px;
+    height: 410px;
   }
 
   .cardFront,
@@ -352,19 +353,25 @@
 
   .cardHint {
     font-size: 10px;
+    right: 18px;
+    bottom: 16px;
+  }
+
+  .backTitle {
+    font-size: 18px;
   }
 
   .backItem {
     font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .backList {
+    gap: 10px;
   }
 
   .skillList {
     padding-bottom: 28px;
-  }
-
-  .cardHint {
-    right: 18px;
-    bottom: 16px;
   }
 }
 

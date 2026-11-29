@@ -40,7 +40,7 @@ export default function Hero() {
         <div className={css.visual} aria-hidden="true">
           <div className={css.imageBlock}>
             <img
-              src="/images/hero-image.jpg"
+              src="/images"
               alt="My developer workspace"
               className={css.heroImage}
             />

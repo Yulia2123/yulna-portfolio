@@ -3,17 +3,21 @@
 import { useState } from "react";
 import css from "./Contacts.module.css";
 
-type FormData = {
+import { useLanguage } from "@/context/LanguageContext";
+import en from "@/locales/en.json";
+import ua from "@/locales/ua.json";
+
+type ContactFormData = {
   name: string;
   email: string;
   phone: string;
   message: string;
 };
 
-type FormErrors = Partial<Record<keyof FormData, string>>;
-type FormTouched = Partial<Record<keyof FormData, boolean>>;
+type FormErrors = Partial<Record<keyof ContactFormData, string>>;
+type FormTouched = Partial<Record<keyof ContactFormData, boolean>>;
 
-const initialForm: FormData = {
+const initialForm: ContactFormData = {
   name: "",
   email: "",
   phone: "",
@@ -28,13 +32,19 @@ const LIMITS = {
 };
 
 export default function Contacts() {
-  const [form, setForm] = useState<FormData>(initialForm);
+  const [form, setForm] = useState<ContactFormData>(initialForm);
   const [touched, setTouched] = useState<FormTouched>({});
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState("");
 
-  const validateField = (name: keyof FormData, value: string): string => {
+  const { language } = useLanguage();
+  const t = language === "ua" ? ua.contacts : en.contacts;
+
+  const validateField = (
+    name: keyof ContactFormData,
+    value: string
+  ): string => {
     const trimmedValue = value.trim();
 
     if (name === "message" && !trimmedValue) {
@@ -42,24 +52,24 @@ export default function Contacts() {
     }
 
     if (!trimmedValue) {
-      return "This field is required";
+      return t.validation.required;
     }
 
     const limits = LIMITS[name];
 
     if (trimmedValue.length < limits.min) {
-      return `Minimum ${limits.min} characters required`;
+      return t.validation.min.replace("{count}", String(limits.min));
     }
 
     if (value.length > limits.max) {
-      return `Maximum ${limits.max} characters allowed`;
+      return t.validation.max.replace("{count}", String(limits.max));
     }
 
     if (name === "email") {
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (!emailPattern.test(trimmedValue)) {
-        return "Please enter a valid email";
+        return t.validation.email;
       }
     }
 
@@ -68,7 +78,7 @@ export default function Contacts() {
       const digitsOnly = trimmedValue.replace(/\D/g, "");
 
       if (!phonePattern.test(trimmedValue) || digitsOnly.length < 10) {
-        return "Please enter a valid phone number";
+        return t.validation.phone;
       }
     }
 
@@ -79,7 +89,7 @@ export default function Contacts() {
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = event.target;
-    const field = name as keyof FormData;
+    const field = name as keyof ContactFormData;
 
     setForm((prev) => ({ ...prev, [field]: value }));
     setStatus("");
@@ -95,7 +105,7 @@ export default function Contacts() {
   const handleBlur = (
     event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    const field = event.target.name as keyof FormData;
+    const field = event.target.name as keyof ContactFormData;
 
     setTouched((prev) => ({ ...prev, [field]: true }));
     setErrors((prev) => ({
@@ -165,23 +175,18 @@ export default function Contacts() {
       <div className={`${css.container} container`}>
         <div className={css.contactsContent}>
           <h2>
-            Have an idea?<span> Let's make it work.</span>
+            {t.title}
+            <span>{t.titleAccent}</span>
           </h2>
 
-          <p>
-            Whether you have a project in mind, need help improving an existing
-            product, or are looking for a junior developer to join your team,
-            I'd be happy to hear from you. I value clear communication,
-            thoughtful collaboration, and projects where everyone cares about
-            the result. You don't need to have every detail figured out before
-            reaching out. Sometimes a conversation is the best place to start.
-            Let's talk about what we could build together.
-          </p>
+          <p>{t.description}</p>
 
           <div className={css.contactsLinks}>
-            <a href="carasyulia@gmail.com">Email</a>
+            <a href="mailto:carasyulia@gmail.com?subject=Project%20inquiry">
+              Email
+            </a>
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/yuliana-snahustenko-0339b0389?utm_source=share_via&utm_content=profile&utm_medium=member_android"
               target="_blank"
               rel="noreferrer"
             >
@@ -194,16 +199,20 @@ export default function Contacts() {
             >
               GitHub
             </a>
+
+            <a href="https://t.me/Akanekii" target="_blank" rel="noreferrer">
+              Telegram
+            </a>
           </div>
         </div>
 
         <form className={css.contactsForm} onSubmit={handleSubmit} noValidate>
-          <label htmlFor="contact-name">Name *</label>
+          <label htmlFor="contact-name">{t.name} *</label>
           <input
             id="contact-name"
             name="name"
             type="text"
-            placeholder="Your name"
+            placeholder={t.namePlaceholder}
             value={form.name}
             onChange={handleChange}
             onBlur={handleBlur}
@@ -217,7 +226,7 @@ export default function Contacts() {
             </span>
           )}
 
-          <label htmlFor="contact-email">Email *</label>
+          <label htmlFor="contact-email">{t.email} *</label>
           <input
             id="contact-email"
             name="email"
@@ -236,12 +245,12 @@ export default function Contacts() {
             </span>
           )}
 
-          <label htmlFor="contact-phone">Phone *</label>
+          <label htmlFor="contact-phone">{t.phone} *</label>
           <input
             id="contact-phone"
             name="phone"
             type="tel"
-            placeholder="+380 00 000 00 00"
+            placeholder="+380 ..."
             value={form.phone}
             onChange={handleChange}
             onBlur={handleBlur}
@@ -249,18 +258,17 @@ export default function Contacts() {
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? "phone-error" : undefined}
           />
-
           {errors.phone && (
             <span id="phone-error" className={css.errorText}>
               {errors.phone}
             </span>
           )}
 
-          <label htmlFor="contact-message">Message</label>
+          <label htmlFor="contact-message">{t.message}</label>
           <textarea
             id="contact-message"
             name="message"
-            placeholder="Tell me about your project..."
+            placeholder={t.messagePlaceholder}
             rows={4}
             value={form.message}
             onChange={handleChange}
@@ -276,12 +284,12 @@ export default function Contacts() {
           )}
 
           <button type="submit" disabled={isSubmitting || !isFormValid}>
-            {isSubmitting ? "Sending..." : "Send message"}
+            {isSubmitting ? t.sending : t.send}
           </button>
 
           {status === "error" && (
             <p className={css.errorMessage} role="alert">
-              Something went wrong. Please try again.
+              {t.errorMessage}
             </p>
           )}
         </form>
@@ -290,14 +298,14 @@ export default function Contacts() {
           <div className={css.toast} role="status">
             <span className={css.toastIcon}>✓</span>
             <div>
-              <strong>Message sent!</strong>
-              <p>Thank you for reaching out. I'll get back to you soon.</p>
+              <strong>{t.successTitle}</strong>
+              <p>{t.successDescription}</p>
             </div>
             <button
               type="button"
               className={css.toastClose}
               onClick={() => setStatus("")}
-              aria-label="Close notification"
+              aria-label={t.close}
             >
               ×
             </button>

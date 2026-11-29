@@ -21,17 +21,133 @@
     "getInTouch": "Get in touch",
     "availability": "Open to internship and junior opportunities"
   },
-  "about": {
-    "title": "A little about me",
-    "subtitle": "and what I love building."
-  },
   "contacts": {
     "title": "Have an idea?",
-    "subtitle": "Let's make it work.",
+    "titleAccent": "Let's make it work.",
+    "description": "Whether you have a project in mind, need help improving an existing product, or are looking for a junior developer to join your team, I'd be happy to hear from you. I value clear communication, thoughtful collaboration, and projects where everyone cares about the result. You don't need to have every detail figured out before reaching out. Sometimes a conversation is the best place to start. Let's talk about what we could build together.",
     "name": "Name",
+    "namePlaceholder": "Your name",
     "email": "Email",
     "phone": "Phone",
     "message": "Message",
-    "send": "Send message"
+    "messagePlaceholder": "Tell me about your project...",
+    "sending": "Sending...",
+    "send": "Send message",
+    "errorMessage": "Something went wrong. Please try again.",
+    "successTitle": "Message sent!",
+    "successDescription": "Thank you for reaching out. I'll get back to you soon.",
+    "close": "Close notification",
+    "validation": {
+      "required": "This field is required",
+      "min": "Minimum {count} characters required",
+      "max": "Maximum {count} characters allowed",
+      "email": "Please enter a valid email",
+      "phone": "Please enter a valid phone number"
+    }
+  },
+  "projects": {
+    "title": "Featured projects.",
+    "titleAccent": "Real experience.",
+    "description": "These are some of the projects I've worked on. Each one helped me grow as a developer.",
+    "exploreGitHub": "Explore GitHub",
+    "visitWebsite": "Visit live website",
+    "showDetails": "Show details for",
+    "items": {
+      "natureWonders": {
+        "title": "Nature's Wonders",
+        "description": "A travel and community platform where users can share travel stories, explore destinations, discover other travellers and save interesting articles. Developed the website's main pages and visual layouts, implemented registration, login and logout functionality, and connected the frontend to the backend API.",
+        "contribution": "Team Lead and Fullstack Developer. Coordinated the frontend team's work, distributed tasks, developed website layouts and implemented user authentication and registration."
+      },
+      "nmt": {
+        "title": "NMT.in.ua",
+        "description": "An educational platform that helps students prepare for the Ukrainian National Multi-Subject Test (NMT) through practice materials and an interactive exam simulator.",
+        "contribution": "Frontend Developer. Developed an interactive NMT exam simulator and continue maintaining the platform, fixing bugs and improving its functionality."
+      },
+      "pawHut": {
+        "title": "Paw Hut",
+        "description": "Developed the Paw Hut animal shelter website as part of a team project. Independently implemented the About Us section with a responsive Swiper slider, navigation, and pagination.",
+        "contribution": "Frontend Developer and Team Lead. Coordinated the frontend team's workflow, distributed tasks, supported teammates, and helped the team overcome challenges and meet the project deadline."
+      }
+    }
+  },
+
+  "skills": {
+    "title": "Technologies",
+    "titleAccent": "I work with...",
+    "description": "The tools I use to turn ideas into functional digital experiences.",
+    "clickHint": "Click here",
+    "backTitle": "What I can do",
+
+    "details": {
+      "frontend": [
+        "Responsive and adaptive layouts",
+        "Flexbox and CSS styling",
+        "Reusable components and React state",
+        "Forms and event handling",
+        "Routing and API integration",
+        "Performance optimization"
+      ],
+      "backend": [
+        "Building REST API endpoints",
+        "Working with databases",
+        "Data validation and filtering",
+        "Sorting and pagination",
+        "User authentication",
+        "Email and image handling"
+      ],
+      "tools": [
+        "Version control and team collaboration",
+        "Managing server state with TanStack Query",
+        "Client-side state management",
+        "Form handling and validation",
+        "Asynchronous JavaScript and Promises",
+        "HTTP requests and browser storage"
+      ]
+    },
+    "backHint": "Click to go back",
+    "showTechnologies": "show technologies",
+    "showDetails": "show details",
+    "groups": {
+      "frontend": "Building responsive, interactive and user-friendly interfaces.",
+      "backend": "Developing server-side functionality and working with data.",
+      "tools": "Tools and techniques for efficient development and teamwork."
+    }
+  },
+
+  "about": {
+    "title": "A little about me",
+    "titleAccent": "and what I love building.",
+    "description": [
+      "I don't like treating development as simply putting pieces of code together. There's always room to explore, rethink and make something a little more interesting.",
+      "I like exploring ideas, solving problems, noticing details and experimenting with ways to make interfaces more intuitive and engaging. I'm always curious to learn something new and turn that curiosity into practical, creative solutions."
+    ],
+    "processTitle": "From the first idea",
+    "processTitleAccent": "to the final detail.",
+    "workSteps": [
+      {
+        "number": "01",
+        "label": "DISCUSS",
+        "title": "Getting to know the project",
+        "description": "We discuss your idea, goals and expectations. If you already have a design, Figma file or technical brief, we go through it, clarify the details and agree on the scope of work."
+      },
+      {
+        "number": "02",
+        "label": "AGREE & START",
+        "title": "Setting clear expectations",
+        "description": "We agree on the project scope, timeline and budget. Once everything is confirmed, an upfront payment secures the project and development can begin."
+      },
+      {
+        "number": "03",
+        "label": "BUILD",
+        "title": "Bringing the design to life",
+        "description": "I turn the approved design into a functional interface, focusing on responsiveness, interactivity and thoughtful details. I'll keep you updated on the progress along the way."
+      },
+      {
+        "number": "04",
+        "label": "REVIEW & DELIVER",
+        "title": "Final checks and handover",
+        "description": "We review the finished work, test the interface, make agreed adjustments and finalize the project. The remaining payment is completed before the final handover."
+      }
+    ]
   }
 }

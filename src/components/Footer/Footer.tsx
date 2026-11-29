@@ -9,10 +9,6 @@ export default function Footer() {
         </a>
 
         <p>© {new Date().getFullYear()} Yulna. Designed & Developed.</p>
-
-        <a href="/" className={css.backToTop}>
-          Back to top ↑
-        </a>
       </div>
     </footer>
   );
